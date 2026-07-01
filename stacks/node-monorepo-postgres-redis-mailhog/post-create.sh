@@ -10,15 +10,15 @@ install_project() {
   local path="$1"
 
   echo "Installing dependencies in ${path}"
-  cd "/workspaces/__PROJECT_SLUG__/${path}"
+  cd "/workspaces/app/${path}"
   yarn install
 }
 
-install_project "__BACKEND_DIR__"
-install_project "__FRONTEND_DIR__"
+install_project "backend"
+install_project "frontend"
 
 echo
 echo "Devcontainer is ready."
-echo "Frontend: cd __FRONTEND_DIR__ && yarn dev --host 0.0.0.0"
-echo "Backend:  cd __BACKEND_DIR__ && yarn start:dev"
+echo "Frontend: cd frontend && yarn dev --host 0.0.0.0"
+echo "Backend:  cd backend && yarn start:dev"
 echo "Mailhog:  http://localhost:8025"

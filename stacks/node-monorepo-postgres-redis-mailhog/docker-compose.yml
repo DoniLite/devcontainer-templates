@@ -5,9 +5,9 @@ services:
       dockerfile: Dockerfile
     command: sleep infinity
     volumes:
-      - ..:/workspaces/__PROJECT_SLUG__:cached
-      - frontend_node_modules:/workspaces/__PROJECT_SLUG__/__FRONTEND_DIR__/node_modules
-      - backend_node_modules:/workspaces/__PROJECT_SLUG__/__BACKEND_DIR__/node_modules
+      - ..:/workspaces/app:cached
+      - frontend_node_modules:/workspaces/app/frontend/node_modules
+      - backend_node_modules:/workspaces/app/backend/node_modules
       - yarn_cache:/home/node/.cache/yarn
       - corepack_cache:/home/node/.cache/node/corepack
     environment:
@@ -18,7 +18,7 @@ services:
       DB_PORT: "5432"
       DB_USER: postgres
       DB_PASSWORD: postgres
-      DB_NAME: __DB_NAME__
+      DB_NAME: app
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       APP_PORT: "4000"
@@ -38,7 +38,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: __DB_NAME__
+      POSTGRES_DB: app
     ports:
       - "5433:5432"
     volumes:

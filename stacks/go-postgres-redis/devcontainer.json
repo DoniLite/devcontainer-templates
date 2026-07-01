@@ -1,0 +1,35 @@
+{
+  "name": "Project Devcontainer",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/app",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "vscode",
+  "forwardPorts": [8080, 5433, 6379],
+  "portsAttributes": {
+    "8080": {
+      "label": "App",
+      "onAutoForward": "notify"
+    }
+  },
+  "remoteEnv": {
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "app",
+    "REDIS_HOST": "redis",
+    "REDIS_PORT": "6379",
+    "APP_PORT": "8080"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go", "ms-azuretools.vscode-docker"],
+      "settings": {
+        "editor.formatOnSave": true,
+        "go.toolsManagement.autoUpdate": true
+      }
+    }
+  }
+}

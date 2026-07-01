@@ -1,0 +1,19 @@
+services:
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/app:cached
+      - node_modules:/workspaces/app/node_modules
+      - yarn_cache:/home/node/.cache/yarn
+      - corepack_cache:/home/node/.cache/node/corepack
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      COREPACK_HOME: /home/node/.cache/node/corepack
+
+volumes:
+  node_modules:
+  yarn_cache:
+  corepack_cache:

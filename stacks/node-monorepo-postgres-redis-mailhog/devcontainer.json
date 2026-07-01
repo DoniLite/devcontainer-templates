@@ -1,8 +1,8 @@
 {
-  "name": "__PROJECT_NAME__",
+  "name": "Project Devcontainer",
   "dockerComposeFile": "docker-compose.yml",
   "service": "workspace",
-  "workspaceFolder": "/workspaces/__PROJECT_SLUG__",
+  "workspaceFolder": "/workspaces/app",
   "shutdownAction": "stopCompose",
   "remoteUser": "node",
   "forwardPorts": [3000, 4000, 5433, 6379, 8025],
@@ -28,7 +28,7 @@
     "DB_PORT": "5432",
     "DB_USER": "postgres",
     "DB_PASSWORD": "postgres",
-    "DB_NAME": "__DB_NAME__",
+    "DB_NAME": "app",
     "REDIS_HOST": "redis",
     "REDIS_PORT": "6379",
     "APP_PORT": "4000",
@@ -46,7 +46,7 @@
       "settings": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true,
-        "eslint.workingDirectories": ["__FRONTEND_DIR__", "__BACKEND_DIR__"]
+        "eslint.workingDirectories": ["frontend", "backend"]
       }
     }
   }
