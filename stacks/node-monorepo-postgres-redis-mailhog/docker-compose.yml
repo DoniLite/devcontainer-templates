@@ -1,0 +1,74 @@
+services:
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/__PROJECT_SLUG__:cached
+      - frontend_node_modules:/workspaces/__PROJECT_SLUG__/__FRONTEND_DIR__/node_modules
+      - backend_node_modules:/workspaces/__PROJECT_SLUG__/__BACKEND_DIR__/node_modules
+      - yarn_cache:/home/node/.cache/yarn
+      - corepack_cache:/home/node/.cache/node/corepack
+    environment:
+      GITHUB_PAT: ${GITHUB_PAT:-}
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      COREPACK_HOME: /home/node/.cache/node/corepack
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: __DB_NAME__
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      APP_PORT: "4000"
+      MAIL_HOST: mailhog
+      MAIL_PORT: "1025"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mailhog:
+        condition: service_started
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: __DB_NAME__
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  frontend_node_modules:
+  backend_node_modules:
+  yarn_cache:
+  corepack_cache:
+  postgres_data:
+  redis_data:
